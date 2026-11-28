@@ -15,9 +15,11 @@
   var root, body;
   var state = { nodes: [], total: 0, ranks: null, note: '', err: '' };
 
-  /* ---------- 暗色：照站点主题令牌 ---------- */
+  /* ---------- 暗色：照站点主题令牌 ----------
+     样式表是异步到的，后到的 domkit.css 不能把暗色盖回去，
+     所以统一加 html 前缀抬高优先级。 */
   var DARK = [
-    ':root{',
+    'html:root{',
     '--dk-bg:rgb(18,35,55);',
     '--dk-bg-alt:rgb(30,48,75);',
     '--dk-ink:rgb(232,245,252);',
@@ -26,18 +28,21 @@
     '--dk-primary:rgb(70,145,220);',
     '--dk-line:0.0625rem solid rgba(164,193,215,.4);',
     '}',
-    '.dk-foot{background:rgb(23,42,66)}',
-    '.dk-pg,.dk-list a{color:rgb(173,227,255)}',
-    '.dk-pg:hover,.dk-list a:hover{color:rgb(205,239,255)}',
-    '.dk-tag{border-color:rgba(164,193,215,.45)}',
-    '.dk-bar{background:rgba(255,255,255,.07);border-color:rgba(164,193,215,.3)}',
-    '.dk-bar i{background:rgb(70,145,220);border-right-color:rgb(18,35,55)}',
-    '.dk-metrics>div{background:rgb(30,48,75)}',
-    '.dk-sec-h{border-bottom-color:rgba(164,193,215,.4)}',
-    '.dk-err{color:rgb(255,138,128)}',
-    '.dk-loading{color:rgb(164,193,215)}',
-    '.dk-toast{background:rgb(70,145,220);color:rgb(252,253,255)}',
-    '.dk-body::-webkit-scrollbar-thumb{background:rgb(70,145,220)}'
+    'html,html body{background:rgb(18,35,55)!important;color:rgb(232,245,252)}',
+    'html .dk-foot{background:rgb(23,42,66)}',
+    'html .dk-pg,html .dk-list a{color:rgb(173,227,255)}',
+    'html .dk-pg:hover,html .dk-list a:hover{color:rgb(205,239,255)}',
+    'html .dk-tag{border-color:rgba(164,193,215,.45);background:rgb(30,48,75);color:rgb(232,245,252)}',
+    'html .dk-bar{background:rgba(255,255,255,.07);border-color:rgba(164,193,215,.3)}',
+    'html .dk-bar i{background:rgb(70,145,220);border-right-color:rgb(18,35,55)}',
+    'html .dk-metrics>div{background:rgb(30,48,75);border-color:rgba(164,193,215,.4)}',
+    'html .dk-sec-h{border-bottom-color:rgba(164,193,215,.4)}',
+    'html .dk-list li{border-bottom-color:rgba(164,193,215,.25)}',
+    'html .dk-head{border-bottom-color:rgba(164,193,215,.4)}',
+    'html .dk-err{color:rgb(255,138,128)}',
+    'html .dk-loading{color:rgb(164,193,215)}',
+    'html .dk-toast{background:rgb(70,145,220);color:rgb(252,253,255)}',
+    'html .dk-body::-webkit-scrollbar-thumb{background:rgb(70,145,220)}'
   ].join('');
 
   function h(s) { return K.esc(s); }
