@@ -119,4 +119,128 @@
       }, { passive: true });
     });
   });
+
+  /* ============ 模块 4：复制页面源码（Wikidot 源文本，不是 DOM） ============
+   * 和底部工具栏的「页面源代码」取同一份数据（viewsource/ViewSourceModule），
+   * 只把里面的 wikitext 摘出来放进剪贴板，完全不碰渲染后的 HTML。
+   * ============================================================ */
+  K.register('*', function (K) {
+    K.ready(function (D) {
+      var bar = D.getElementById('page-options-bottom-2');
+      var anchor = D.getElementById('view-source-button');
+      if (!bar || !anchor || D.getElementById('domkit-copysrc')) return;
+
+      var a = D.createElement('a');
+      a.href = 'javascript:;';
+      a.className = 'btn btn-default';
+      a.id = 'domkit-copysrc';
+      a.title = '复制本页的 Wikidot 源代码到剪贴板';
+      a.textContent = '复制源码';
+      bar.insertBefore(a, anchor.nextSibling);
+
+      var busy = false;
+
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (busy) return;
+        busy = true;
+        var label = a.textContent;
+        a.textContent = '读取中…';
+        fetchSource(function (err, text) {
+          busy = false;
+          a.textContent = label;
+          if (err) { toast('复制失败：' + err, true); return; }
+          if (!text) { toast('本页没有源码内容', true); return; }
+          copyText(text, function (ok) {
+            toast(ok ? '已复制源码 · ' + text.length + ' 字符' : '复制失败，请手动选择', !ok);
+          });
+        });
+      });
+
+      /* ---- 取源码 ---- */
+      function fetchSource(cb) {
+        var pid = getPageId();
+        var tk = getToken();
+        if (!pid) return cb('拿不到页面 ID');
+        if (!tk) return cb('会话已失效，请刷新后重试');
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', '/ajax-module-connector.php', true);
+        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        xhr.onload = function () {
+          try {
+            var j = JSON.parse(xhr.responseText);
+            if (!j || j.status !== 'ok') return cb('接口返回 ' + (j ? j.status : '空'));
+            var holder = D.createElement('div');
+            holder.innerHTML = j.body;
+            var ps = holder.querySelector('.page-source');
+            if (!ps) return cb('未取到源码块');
+            var tmp = D.createElement('textarea');
+            tmp.innerHTML = ps.innerHTML.replace(/<br\s*\/?>/gi, '\n') + '\n';
+            cb(null, tmp.value);
+          } catch (er) { cb('解析失败'); }
+        };
+        xhr.onerror = function () { cb('网络错误'); };
+        xhr.send('callbackIndex=0&moduleName=' + encodeURIComponent('viewsource/ViewSourceModule') +
+                 '&page_id=' + pid + '&wikidot_token7=' + encodeURIComponent(tk));
+      }
+
+      function getPageId() {
+        try {
+          if (PW.WIKIREQUEST && PW.WIKIREQUEST.info && PW.WIKIREQUEST.info.pageId) return PW.WIKIREQUEST.info.pageId;
+        } catch (e) {}
+        var scr = D.head.getElementsByTagName('script');
+        for (var i = 0; i < scr.length; i++) {
+          var m = (scr[i].textContent || '').match(/pageId\s*=\s*(\d+)/);
+          if (m) return m[1];
+        }
+        return null;
+      }
+
+      function getToken() {
+        try {
+          if (PW.WIKIREQUEST && PW.WIKIREQUEST.info && PW.WIKIREQUEST.info.wikidotToken7) return PW.WIKIREQUEST.info.wikidotToken7;
+        } catch (e) {}
+        var m = (D.cookie || '').match(/(?:^|;\s*)wikidot_token7=([^;]+)/);
+        return m ? m[1] : null;
+      }
+
+      /* ---- 剪贴板 ---- */
+      function copyText(text, cb) {
+        var nav = PW.navigator;
+        if (nav && nav.clipboard && nav.clipboard.writeText) {
+          nav.clipboard.writeText(text).then(function () { cb(true); }, function () { cb(legacyCopy(text)); });
+        } else {
+          cb(legacyCopy(text));
+        }
+      }
+
+      function legacyCopy(text) {
+        try {
+          var ta = D.createElement('textarea');
+          ta.value = text;
+          ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+          D.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          var ok = D.execCommand ? D.execCommand('copy') : false;
+          D.body.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+
+      /* ---- 提示 ---- */
+      function toast(msg, bad) {
+        var old = D.getElementById('domkit-toast');
+        if (old) old.remove();
+        var el = D.createElement('div');
+        el.id = 'domkit-toast';
+        el.textContent = msg;
+        el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:32px;z-index:99999;' +
+          'padding:8px 16px;border-radius:6px;font-size:13px;line-height:1.5;color:#fff;' +
+          'box-shadow:0 4px 18px rgba(18,35,55,.24);background:' + (bad ? '#c0392b' : '#4691dc') + ';';
+        D.body.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.remove(); }, 1900);
+      }
+    });
+  });
 })();
