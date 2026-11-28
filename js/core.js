@@ -10,7 +10,7 @@
   var K = w.DOMKIT = w.DOMKIT || {};
   if (K.__booted) return;
   K.__booted = true;
-  K.version = '20261129-2';
+  K.version = '20261129-5';
   K.BASE = 'https://feinanshu.github.io/duiyu-Warehouse/';
   K.doc = document;
   K.wikitEndpoints = [
@@ -78,11 +78,48 @@
 
   var queue = [];
   K.register = function (fn) { queue.push(fn); };
+
+  /* ---------- 高度：借用 Wikidot 自己的 resize-iframe 协议 ----------
+   * 主站用一个同源小帧 /common--javascript/resize-iframe.html#<高度>/<块id>
+   * 去设置外层 iframe 的高度。块 id 就是本帧路径里 /local--html/<页面>/<块id>/ 的那一段。
+   */
+  K.blockId = (function () {
+    var m = location.pathname.match(/\/local--html\/[^\/]+\/([^\/]+)\//);
+    return m ? m[1] : '';
+  })();
+
+  K.fit = function (hgt) {
+    if (!K.blockId) return;
+    /* 让本帧按内容自然高度排版（内联样式优先级高于 CSS 类，防止样式表后到覆盖） */
+    document.documentElement.style.height = 'auto';
+    document.documentElement.style.overflow = 'visible';
+    document.body.style.height = 'auto';
+    document.body.style.overflow = 'visible';
+    var box0 = document.getElementById('domkit');
+    if (box0) box0.style.height = 'auto';
+    var h = Math.round(hgt || 0);
+    if (!h) {
+      var box = document.getElementById('domkit') || document.body;
+      h = Math.ceil(box.getBoundingClientRect().height) + 2;
+    }
+    if (h === K.__lastFit) return;
+    K.__lastFit = h;
+    var f = document.getElementById('dk-resizer');
+    if (!f) {
+      f = K.el('iframe');
+      f.id = 'dk-resizer';
+      f.style.cssText = 'position:absolute;left:-9999px;top:0;width:1px;height:1px;border:0';
+      document.body.appendChild(f);
+    }
+    f.src = 'https://' + (site || 'rooms-wiki-cn') + '.wikidot.com/common--javascript/resize-iframe.html#' + h + '/' + K.blockId;
+  };
+
   K.run = function () {
     K.loadCss('css/domkit.css');
     for (var i = 0; i < queue.length; i++) {
       try { queue[i](K); } catch (e) { console.warn('[domkit] 模块失败', e); }
     }
+    setTimeout(function () { K.fit(); }, 60);
   };
 
   K.toast = function (msg) {

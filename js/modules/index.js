@@ -11,6 +11,14 @@
   var root, body;
 
   function h(s) { return K.esc(s); }
+  /* Wikit 返回的标题已做过一次实体编码，先解一层再转义，避免出现 &quot; */
+  function txt(s) {
+    return String(s == null ? '' : s)
+      .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'")
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+  }
+  function hh(s) { return K.esc(txt(s)); }
   function url(page) { return 'https://' + site + '.wikidot.com/' + page; }
   function days(iso) {
     if (!iso) return 9999;
@@ -40,7 +48,7 @@
   }
 
   function pageLink(page, label, tail) {
-    return '<li><a href="' + url(page) + '" target="_parent" class="dk-pg">' + h(label) + '</a>' +
+    return '<li><a href="' + url(page) + '" target="_parent" class="dk-pg">' + hh(label) + '</a>' +
       (tail ? '<span class="dk-dim">' + tail + '</span>' : '') + '</li>';
   }
 
@@ -111,10 +119,17 @@
     }).join('') + '</div>');
 
     body.innerHTML = html;
+    setTimeout(function () { K.fit(); }, 30);
     console.log('[domkit] 面板渲染完成', total, '页');
   }
 
   K.register(function () {
     shell();
+    if (window.ResizeObserver) {
+      try {
+        new ResizeObserver(function () { K.fit(); }).observe(document.body);
+      } catch (e) {}
+    }
+    setTimeout(function () { K.fit(); }, 200);
   });
 })();
