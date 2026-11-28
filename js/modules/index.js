@@ -1,6 +1,7 @@
 /* ============================================================
- * duiyu DOMKit —— 站点面板（最近 / 排行 / 标签）
+ * duiyu DOMKit —— 站点面板（全站统计 / 最近 / 排行 / 标签）
  * 数据层：Wikit GraphQL（CORS 开放、免 key）
+ * 配色：取自站点主题 ap4-7.css 的 :root 令牌
  * ============================================================ */
 (function () {
   'use strict';
@@ -8,10 +9,38 @@
   if (!K) return;
 
   var site = K.site || 'rooms-wiki-cn';
+  var PAGE_SIZE = 100;
+  var MAX_PAGES = 40;
+
   var root, body;
+  var state = { nodes: [], total: 0, ranks: null, note: '', err: '' };
+
+  /* ---------- 暗色：照站点主题令牌 ---------- */
+  var DARK = [
+    ':root{',
+    '--dk-bg:rgb(18,35,55);',
+    '--dk-bg-alt:rgb(30,48,75);',
+    '--dk-ink:rgb(232,245,252);',
+    '--dk-gray:rgb(164,193,215);',
+    '--dk-light:rgb(120,150,180);',
+    '--dk-primary:rgb(70,145,220);',
+    '--dk-line:0.0625rem solid rgba(164,193,215,.4);',
+    '}',
+    '.dk-foot{background:rgb(23,42,66)}',
+    '.dk-pg,.dk-list a{color:rgb(173,227,255)}',
+    '.dk-pg:hover,.dk-list a:hover{color:rgb(205,239,255)}',
+    '.dk-tag{border-color:rgba(164,193,215,.45)}',
+    '.dk-bar{background:rgba(255,255,255,.07);border-color:rgba(164,193,215,.3)}',
+    '.dk-bar i{background:rgb(70,145,220);border-right-color:rgb(18,35,55)}',
+    '.dk-metrics>div{background:rgb(30,48,75)}',
+    '.dk-sec-h{border-bottom-color:rgba(164,193,215,.4)}',
+    '.dk-err{color:rgb(255,138,128)}',
+    '.dk-loading{color:rgb(164,193,215)}',
+    '.dk-toast{background:rgb(70,145,220);color:rgb(252,253,255)}',
+    '.dk-body::-webkit-scrollbar-thumb{background:rgb(70,145,220)}'
+  ].join('');
 
   function h(s) { return K.esc(s); }
-  /* Wikit 返回的标题已做过实体编码，循环解到稳定再转义，避免出现 &quot; */
   function txt(s) {
     var t = String(s == null ? '' : s);
     for (var n = 0; n < 4; n++) {
@@ -33,6 +62,7 @@
   function date(iso) { return (iso || '').slice(0, 10); }
 
   function shell() {
+    K.css(DARK);
     root = document.getElementById('domkit');
     if (!root) { root = document.body.appendChild(document.createElement('div')); root.id = 'domkit'; }
     root.classList.add('dk-shell');
@@ -57,47 +87,79 @@
       (tail ? '<span class="dk-dim">' + tail + '</span>' : '') + '</li>';
   }
 
+  /* ---------- 抓取：按 page 翻页直到 hasNextPage=false ---------- */
   function load() {
-    var q = '{arts:articles(wiki:"' + site + '",page:1,pageSize:200){nodes{page title rating comments lastmod created_at} pageInfo{total hasNextPage}}' +
-            ' pickR:articleRanking(wiki:"' + site + '",by:RATING){rank page title value}' +
-            ' pickC:articleRanking(wiki:"' + site + '",by:COMMENTS){rank page title value}' +
-            ' tags:tagRanking(wiki:"' + site + '"){rank name value}}';
+    state = { nodes: [], total: 0, ranks: null, note: '正在读取第 1 批…', err: '' };
+    step(1);
+  }
 
+  function step(p) {
+    var q = '{arts:articles(wiki:"' + site + '",page:' + p + ',pageSize:' + PAGE_SIZE + ')' +
+            '{nodes{page title rating comments lastmod created_at} pageInfo{total hasNextPage}}}';
     K.wikit(q, function (d, err) {
-      if (err) { body.innerHTML = '<div class="dk-err">读取失败：' + h(err) + '</div>'; return; }
-      render(d);
+      if (err) {
+        state.err = err;
+        state.note = '';
+        render();
+        return;
+      }
+      var a = (d && d.arts) || {};
+      var got = a.nodes || [];
+      for (var i = 0; i < got.length; i++) state.nodes.push(got[i]);
+      state.total = (a.pageInfo && a.pageInfo.total) || state.nodes.length;
+      var more = a.pageInfo && a.pageInfo.hasNextPage && p < MAX_PAGES;
+      state.err = '';
+      state.note = more ? ('正在读取第 ' + (p + 1) + ' 批 · ' + state.nodes.length + ' / ' + state.total) : '';
+      render();
+      if (more) step(p + 1);
+      else ranks();
     });
   }
 
-  function render(d) {
-    var nodes = (d.arts && d.arts.nodes) || [];
-    var total = (d.arts && d.arts.pageInfo) ? d.arts.pageInfo.total : nodes.length;
+  function ranks() {
+    var q = '{pickR:articleRanking(wiki:"' + site + '",by:RATING){rank page title value}' +
+            ' pickC:articleRanking(wiki:"' + site + '",by:COMMENTS){rank page title value}' +
+            ' tags:tagRanking(wiki:"' + site + '"){rank name value}}';
+    K.wikit(q, function (d, err) {
+      state.ranks = err ? { r: [], c: [], t: [] } : { r: d.pickR || [], c: d.pickC || [], t: d.tags || [] };
+      state.note = '';
+      render();
+    });
+  }
 
+  function render() {
+    if (!body) return;
+    if (state.err && !state.nodes.length) {
+      body.innerHTML = '<div class="dk-err">读取失败：' + h(state.err) + '</div>';
+      return;
+    }
+
+    var nodes = state.nodes, total = state.total;
     var sumRating = 0, weekNew = 0, weekMod = 0;
-    nodes.forEach(function (p) {
+    for (var i = 0; i < nodes.length; i++) {
+      var p = nodes[i];
       sumRating += (p.rating || 0);
       if (days(p.created_at) <= 7) weekNew++;
       if (days(p.lastmod) <= 7) weekMod++;
-    });
-
-    var recentMod = nodes.slice().sort(function (a, b) { return days(a.lastmod) - days(b.lastmod); }).slice(0, 15);
-    var recentNew = nodes.slice().sort(function (a, b) { return days(a.created_at) - days(b.created_at); }).slice(0, 10);
-    var ratingTop = (d.pickR || []).slice(0, 10);
-    var commentTop = (d.pickC || []).slice(0, 10);
-    var tags = (d.tags || []).slice(0, 12);
-    var tagMax = tags.length ? (tags[0].value || 1) : 1;
+    }
 
     var metrics =
       '<div class="dk-metrics">' +
-        '<div><b>' + total + '</b><span>页面</span></div>' +
+        '<div><b>' + (total || nodes.length) + '</b><span>页面</span></div>' +
         '<div><b>' + weekMod + '</b><span>7天更新</span></div>' +
         '<div><b>' + weekNew + '</b><span>7天新建</span></div>' +
         '<div><b>' + (nodes.length ? Math.round(sumRating / nodes.length * 10) / 10 : 0) + '</b><span>平均评分</span></div>' +
-      '</div>' +
-      (nodes.length < total
-        ? '<div class="dk-dim">统计基于最近取回的 ' + nodes.length + ' / ' + total + ' 页</div>' : '');
+      '</div>';
 
-    var html = metrics;
+    var html = metrics + (state.note ? '<div class="dk-loading">' + h(state.note) + '</div>' : '');
+    if (!state.ranks) { body.innerHTML = html; return; }
+
+    var recentMod = nodes.slice().sort(function (a, b) { return days(a.lastmod) - days(b.lastmod); }).slice(0, 20);
+    var recentNew = nodes.slice().sort(function (a, b) { return days(a.created_at) - days(b.created_at); }).slice(0, 15);
+    var ratingTop = (state.ranks.r || []).slice(0, 12);
+    var commentTop = (state.ranks.c || []).slice(0, 12);
+    var tags = (state.ranks.t || []).slice(0, 12);
+    var tagMax = tags.length ? (tags[0].value || 1) : 1;
 
     html += section('最近更新', '<ul class="dk-list">' + recentMod.map(function (p) {
       return pageLink(p.page, p.title || p.page,
@@ -125,7 +187,7 @@
 
     body.innerHTML = html;
     setTimeout(function () { K.fit(); }, 30);
-    console.log('[domkit] 面板渲染完成', total, '页');
+    console.log('[domkit] 渲染 ' + nodes.length + '/' + total + ' 页');
   }
 
   K.register(function () {
