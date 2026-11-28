@@ -11,12 +11,17 @@
   var root, body;
 
   function h(s) { return K.esc(s); }
-  /* Wikit 返回的标题已做过一次实体编码，先解一层再转义，避免出现 &quot; */
+  /* Wikit 返回的标题已做过实体编码，循环解到稳定再转义，避免出现 &quot; */
   function txt(s) {
-    return String(s == null ? '' : s)
-      .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'")
-      .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-      .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+    var t = String(s == null ? '' : s);
+    for (var n = 0; n < 4; n++) {
+      var u = t.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'")
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+        .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+      if (u === t) break;
+      t = u;
+    }
+    return t;
   }
   function hh(s) { return K.esc(txt(s)); }
   function url(page) { return 'https://' + site + '.wikidot.com/' + page; }

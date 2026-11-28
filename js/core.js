@@ -11,7 +11,7 @@
   if (K.__booted) return;
   K.__booted = true;
   K.version = '20261129-5';
-  K.BASE = 'https://feinanshu.github.io/duiyu-Warehouse/';
+  K.BASE = w.__DK_BASE || 'https://feinanshu.github.io/duiyu-Warehouse/';
   K.doc = document;
   K.wikitEndpoints = [
     'https://wikit.unitreaty.org/apiv1/graphql',
