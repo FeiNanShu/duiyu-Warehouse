@@ -120,39 +120,51 @@
     });
   });
 
-  /* ============ 模块 4：复制页面源码（Wikidot 源文本，不是 DOM） ============
-   * 和底部工具栏的「页面源代码」取同一份数据（viewsource/ViewSourceModule），
+  /* ============ 模块 4：一键复制整页源码（Wikidot 源文本，不是 DOM） ============
+   * 用途：在沙盒里写完条目后，把整页 wikitext 原样搬去主站，不用手抄、不用另存。
+   * 数据来源与「页面源代码」弹窗同一个接口（viewsource/ViewSourceModule），
    * 只把里面的 wikitext 摘出来放进剪贴板，完全不碰渲染后的 HTML。
+   * 位置：右下角常驻按钮，滚动时始终可见，不依赖底部工具栏。
    * ============================================================ */
   K.register('*', function (K) {
+    if (K.isSystemPage()) return;
     K.ready(function (D) {
-      var bar = D.getElementById('page-options-bottom-2');
-      var anchor = D.getElementById('view-source-button');
-      if (!bar || !anchor || D.getElementById('domkit-copysrc')) return;
+      if (D.getElementById('domkit-copysrc')) return;
 
-      var a = D.createElement('a');
-      a.href = 'javascript:;';
-      a.className = 'btn btn-default';
-      a.id = 'domkit-copysrc';
-      a.title = '复制本页的 Wikidot 源代码到剪贴板';
-      a.textContent = '复制源码';
-      bar.insertBefore(a, anchor.nextSibling);
+      K.style([
+        '#domkit-copysrc{position:fixed;right:20px;bottom:24px;display:flex;align-items:center;gap:9px;',
+        'padding:11px 18px;border:0;border-radius:999px;cursor:pointer;z-index:99998;',
+        'background:#4691dc;color:#fff;font-size:13px;line-height:1;letter-spacing:.02em;',
+        'box-shadow:0 6px 22px rgba(18,35,55,.3);transition:transform .15s,background .15s,box-shadow .15s;}',
+        '#domkit-copysrc:hover{background:#3b83c8;transform:translateY(-1px);box-shadow:0 8px 26px rgba(18,35,55,.34);}',
+        '#domkit-copysrc[data-state="busy"]{background:#93a9bd;cursor:progress;transform:none;}',
+        '#domkit-copysrc .dk-ico{font-weight:700;opacity:.9;font-family:consolas,monospace;}',
+        '@media(max-width:600px){#domkit-copysrc{right:12px;bottom:12px;padding:9px 13px;font-size:12px;}}'
+      ].join(''), 'domkit-copysrc-style');
 
+      var btn = D.createElement('button');
+      btn.id = 'domkit-copysrc';
+      btn.type = 'button';
+      btn.title = '把本页的 Wikidot 源代码整页复制到剪贴板';
+      btn.innerHTML = '<span class="dk-ico">&lt;/&gt;</span><span class="dk-txt">复制整页源码</span>';
+      D.body.appendChild(btn);
+
+      var txt = btn.querySelector('.dk-txt');
       var busy = false;
 
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
+      btn.addEventListener('click', function () {
         if (busy) return;
         busy = true;
-        var label = a.textContent;
-        a.textContent = '读取中…';
+        btn.setAttribute('data-state', 'busy');
+        txt.textContent = '读取中…';
         fetchSource(function (err, text) {
           busy = false;
-          a.textContent = label;
+          btn.removeAttribute('data-state');
+          txt.textContent = '复制整页源码';
           if (err) { toast('复制失败：' + err, true); return; }
           if (!text) { toast('本页没有源码内容', true); return; }
           copyText(text, function (ok) {
-            toast(ok ? '已复制源码 · ' + text.length + ' 字符' : '复制失败，请手动选择', !ok);
+            toast(ok ? '已复制整页源码 · ' + text.length + ' 字符' : '复制失败，请手动选择', !ok);
           });
         });
       });
