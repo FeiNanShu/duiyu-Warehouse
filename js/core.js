@@ -1,110 +1,148 @@
 /* ============================================================
- * duiyu DOMKit — 同源 html 块 → 父页面 DOM 控制器
- * 由 [[html]] 块加载，运行在 /页面名/html/<hash> 这个同源 iframe 内
- * 关键：无 sandbox + 同源 ⇒ window.parent.document 可直接读写
+ * duiyu DOMKit core v2 —— 运行在 html 块自己的 frame 里
+ * 事实：html 块文档在 *.wdfiles.com，与主站不同源，父页面也没有 JS。
+ * 所以本核心里不存在 window.parent 访问，一切只在本 frame 内完成。
  * ============================================================ */
 (function () {
   'use strict';
 
-  var PW = window.parent;
-  var P = null;                    // 父页面 document，等 ready 后再取
-  var K = window.DOMKIT = window.DOMKIT || {};
-  K.PW = PW;                       // 模块里用 K.PW 拿父 window，别用 window.parent（模块跑在独立作用域）
-  K.version = (window.__DOMKIT_VER__ || 'dev');
-  K.modules = K.modules || [];
+  var w = window;
+  var K = w.DOMKIT = w.DOMKIT || {};
+  if (K.__booted) return;
+  K.__booted = true;
+  K.version = '20261129-2';
+  K.BASE = 'https://feinanshu.github.io/duiyu-Warehouse/';
+  K.doc = document;
+  K.wikitEndpoints = [
+    'https://wikit.unitreaty.org/apiv1/graphql',
+    'https://wikit.unitreaty.org/backrooms/apiv1/graphql'
+  ];
 
-  /* ---------- 基础选择器（默认作用在父页面） ---------- */
-  K.doc = function () { return P || (P = PW.document); };
-  K.$ = function (sel, root) { return (root || K.doc()).querySelector(sel); };
-  K.$$ = function (sel, root) { return Array.prototype.slice.call((root || K.doc()).querySelectorAll(sel)); };
+  /* ---------- 身份：靠 referrer / ancestorOrigins 推 ---------- */
+  var ref = document.referrer || '';
+  var anc = (w.location.ancestorOrigins && w.location.ancestorOrigins.length)
+    ? w.location.ancestorOrigins[0] : '';
 
-  /* ---------- 父页面加载完成 ---------- */
-  K.ready = function (fn) {
-    var D = K.doc();
-    if (D.readyState === 'loading') {
-      D.addEventListener('DOMContentLoaded', function () { fn(D); }, { once: true });
-    } else {
-      fn(D);
+  function hostOf(u) {
+    try { return u ? new URL(u).hostname : ''; } catch (e) { return ''; }
+  }
+  function siteFromHost(h) {
+    if (!h) return '';
+    return h.replace(/^www\./, '').replace(/\.wikidot\.com$/, '').replace(/\.wdfiles\.com$/, '');
+  }
+
+  var site = siteFromHost(hostOf(anc)) || siteFromHost(hostOf(ref)) || siteFromHost(location.hostname);
+  var page = '';
+  var refPath = '';
+  try { if (ref) refPath = new URL(ref).pathname || '/'; } catch (e) {}
+
+  if (refPath && refPath !== '/') {
+    page = decodeURIComponent(refPath.replace(/^\/+/, '').replace(/\/+$/, ''));
+  }
+  if (!page || /\/html\//.test(refPath)) page = '';
+
+  K.site = site;
+  K.page = page;
+  K.pageKnown = !!page;
+
+  /* ---------- 工具 ---------- */
+  K.$ = function (sel, root) { return (root || document).querySelector(sel); };
+  K.$$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  K.el = function (tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  };
+
+  K.esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  };
+
+  K.css = function (text) {
+    var s = K.el('style', '', text);
+    document.head.appendChild(s);
+    return s;
+  };
+
+  K.loadCss = function (path) {
+    var x = new XMLHttpRequest();
+    x.open('GET', K.BASE + path + '?v=' + K.version);
+    x.onload = function () { if (x.status < 300) K.css(x.responseText); };
+    x.onerror = function () { console.warn('[domkit] css 加载失败 ' + path); };
+    x.send();
+  };
+
+  var queue = [];
+  K.register = function (fn) { queue.push(fn); };
+  K.run = function () {
+    K.loadCss('css/domkit.css');
+    for (var i = 0; i < queue.length; i++) {
+      try { queue[i](K); } catch (e) { console.warn('[domkit] 模块失败', e); }
     }
   };
 
-  /* ---------- 往父页面注入样式 ---------- */
-  K.css = function (url) {
-    var D = K.doc();
-    if (!url || D.querySelector('link[data-domkit-src="' + url + '"]')) return;
-    var l = D.createElement('link');
-    l.rel = 'stylesheet';
-    l.href = url;
-    l.setAttribute('data-domkit-src', url);
-    D.head.appendChild(l);
+  K.toast = function (msg) {
+    var t = K.$('#dk-toast');
+    if (!t) { t = K.el('div', 'dk-toast'); t.id = 'dk-toast'; document.body.appendChild(t); }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t.__timer);
+    t.__timer = setTimeout(function () { t.classList.remove('show'); }, 2400);
   };
 
-  K.style = function (text, id) {
-    var D = K.doc();
-    id = id || 'domkit-inline';
-    var old = D.getElementById(id);
-    if (old) old.remove();
-    var s = D.createElement('style');
-    s.id = id;
-    s.textContent = text;
-    D.head.appendChild(s);
+  /* ---------- Wikit GraphQL（CORS 开放、免 key） ---------- */
+  var cache = {};
+  K.wikit = function (query, cb) {
+    var key = query.replace(/\s+/g, '');
+    if (cache[key]) { cb(cache[key], null); return; }
+
+    var i = 0, done = false;
+    function tryOne() {
+      var ep = K.wikitEndpoints[i];
+      var finished = false;
+      var timer = setTimeout(function () {
+        if (finished) return;
+        finished = true;
+        i++;
+        if (i < K.wikitEndpoints.length) tryOne();
+        else if (!done) { done = true; cb(null, 'timeout'); }
+      }, 30000);
+
+      fetch(ep, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: query })
+      }).then(function (r) { return r.text(); }).then(function (txt) {
+        if (finished) return;
+        finished = true; clearTimeout(timer);
+        var json = null;
+        try { json = JSON.parse(txt); } catch (e) {}
+        if (!json || json.errors) {
+          i++;
+          if (i < K.wikitEndpoints.length) { tryOne(); return; }
+          done = true;
+          cb(null, (json && json.errors && json.errors[0].message) || 'bad response');
+          return;
+        }
+        cache[key] = json.data;
+        done = true; cb(json.data, null);
+      }).catch(function (err) {
+        if (finished) return;
+        finished = true; clearTimeout(timer);
+        i++;
+        if (i < K.wikitEndpoints.length) tryOne();
+        else { done = true; cb(null, (err && err.message) || 'fetch failed'); }
+      });
+    }
+    tryOne();
   };
 
-  /* ---------- 当前页面名（用于按页启用模块） ---------- */
-  K.pageName = function () {
-    var path = PW.location.pathname;
-    if (path === '/' || path === '') return 'start';
-    var m = path.match(/^\/([^\/?\#]+)/);
-    return m ? decodeURIComponent(m[1]).replace(/\/$/, '') : 'start';
-    // 分类页 /category/、标签页 /system:page-tags/ 等会原样返回，方便模块自己判断
+  K.log = function () {
+    console.log('[domkit] site=' + K.site + ' page=' + (K.page || '(未知)') + ' origin=' + location.origin + ' ref=' + (ref || '(空)'));
   };
-
-  K.isSystemPage = function () {
-    var n = K.pageName();
-    return /^(category|system:|nav:|forum|search|admin|account|_)/i.test(n);
-  };
-
-  /* ---------- 等某个父页面元素出现 ---------- */
-  K.waitFor = function (sel, cb, timeout) {
-    var D = K.doc();
-    var hit = D.querySelector(sel);
-    if (hit) return cb(hit);
-    var done = false;
-    var mo = new MutationObserver(function () {
-      var el = D.querySelector(sel);
-      if (el && !done) { done = true; mo.disconnect(); cb(el); }
-    });
-    mo.observe(D.documentElement, { childList: true, subtree: true });
-    if (timeout) setTimeout(function () { if (!done) { done = true; mo.disconnect(); } }, timeout);
-  };
-
-  /* ---------- 模块注册 ---------- */
-  K.register = function (pattern, fn) {
-    K.modules.push({ pattern: pattern, fn: fn });
-  };
-
-  function match(pattern, name) {
-    if (pattern instanceof RegExp) return pattern.test(name);
-    if (typeof pattern === 'function') return pattern(name);
-    return pattern === name || pattern === '*';
-  }
-
-  /* ---------- 启动 ---------- */
-  K.run = function () {
-    var name = K.pageName();
-    var log = [];
-    K.modules.forEach(function (m) {
-      if (!match(m.pattern, name)) return;
-      try { m.fn(K, name); log.push('ok'); }
-      catch (e) { log.push('fail:' + e.message); console.warn('[domkit] module error on ' + name, e); }
-    });
-    K.ready(function (D) {
-      D.documentElement.setAttribute('data-domkit', 'ready');
-      D.documentElement.setAttribute('data-domkit-page', name);
-    });
-    if (window.console && console.info) console.info('[domkit] page=' + name + ' modules=' + K.modules.length);
-  };
-
-  /* ---------- 调试入口：控制台里敲 DOMKIT 即可 ---------- */
-  window.DOMKIT = K;
+  K.log();
 })();
