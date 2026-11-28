@@ -45,10 +45,10 @@
   }
 
   function load() {
-    var q = '{articles(wiki:"' + site + '",page:1,pageSize:200){nodes{page title rating comments lastmod created_at} pageInfo{total hasNextPage}}}' +
+    var q = '{arts:articles(wiki:"' + site + '",page:1,pageSize:200){nodes{page title rating comments lastmod created_at} pageInfo{total hasNextPage}}' +
             ' pickR:articleRanking(wiki:"' + site + '",by:RATING){rank page title value}' +
             ' pickC:articleRanking(wiki:"' + site + '",by:COMMENTS){rank page title value}' +
-            ' tags:tagRanking(wiki:"' + site + '"){rank name value}';
+            ' tags:tagRanking(wiki:"' + site + '"){rank name value}}';
 
     K.wikit(q, function (d, err) {
       if (err) { body.innerHTML = '<div class="dk-err">读取失败：' + h(err) + '</div>'; return; }
@@ -57,8 +57,8 @@
   }
 
   function render(d) {
-    var nodes = (d.articles && d.articles.nodes) || [];
-    var total = (d.articles && d.articles.pageInfo) ? d.articles.pageInfo.total : nodes.length;
+    var nodes = (d.arts && d.arts.nodes) || [];
+    var total = (d.arts && d.arts.pageInfo) ? d.arts.pageInfo.total : nodes.length;
 
     var sumRating = 0, weekNew = 0, weekMod = 0;
     nodes.forEach(function (p) {
