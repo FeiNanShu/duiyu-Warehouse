@@ -138,12 +138,13 @@ code { font-family: var(--dk-mono); font-size: 0.9em; background: var(--dk-bg-al
 .dk-up { color: #1f7a44; font-weight: 700; }
 .dk-down { color: #a83232; font-weight: 700; }
 
-.dk-metrics { display: flex; gap: 0.5rem; margin-bottom: 0.4rem; }
+.dk-metrics { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.4rem; }
 .dk-metrics > div {
-  flex: 1;
+  flex: 1 1 4.5rem;
+  min-width: 0;
   border: var(--dk-line);
   background: var(--dk-bg-alt);
-  padding: 0.35rem;
+  padding: 0.3rem 0.2rem;
   text-align: center;
 }
 .dk-metrics b { display: block; font-size: 1.05rem; }
@@ -225,22 +226,12 @@ code { font-family: var(--dk-mono); font-size: 0.9em; background: var(--dk-bg-al
   padding-bottom: 0.15rem;
   margin-bottom: 0.2rem;
 }
-.dk-sec-h span {
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  font-size: 0.76rem;
-}
+.dk-sec-h span { font-weight: 700; letter-spacing: 0.06em; font-size: 0.76rem; }
 .dk-sec-h em { font-style: normal; font-size: 0.66rem; color: var(--dk-gray); }
 
 .dk-pg { color: var(--dk-ink); }
 .dk-pg:hover { text-decoration: underline; }
-.dk-num {
-  display: inline-block;
-  min-width: 2.2em;
-  text-align: right;
-  font-weight: 700;
-  color: var(--dk-gray);
-}
+.dk-num { display: inline-block; min-width: 2.2em; text-align: right; font-weight: 700; color: var(--dk-gray); }
 .dk-list li { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
 .dk-list li > .dk-pg { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dk-list li > .dk-dim, .dk-list li > .dk-num { flex: none; }
@@ -251,3 +242,28 @@ code { font-family: var(--dk-mono); font-size: 0.9em; background: var(--dk-bg-al
 .dk-bar { flex: 1; height: 0.5rem; background: var(--dk-bg-alt); border: 0.0625rem solid rgba(58, 82, 108, 0.25); }
 .dk-bar i { display: block; height: 100%; background: var(--dk-primary); border-right: 0.0625rem solid var(--dk-ink); }
 .dk-tagrow .dk-dim { flex: none; width: 2.4em; text-align: right; }
+
+/* ---------- 超窄帧适配 ---------- */
+@media (max-width: 320px) {
+  .dk-head { padding: 0.4rem 0.45rem 0.35rem; }
+  .dk-brand { font-size: 0.8rem; letter-spacing: 0.04em; }
+  .dk-ver { font-size: 0.52rem; }
+  .dk-sub { font-size: 0.62rem; margin-top: 0.1rem; }
+  .dk-body { padding: 0.45rem 0.45rem 0.8rem; }
+  .dk-sec { margin-top: 0.7rem; }
+  .dk-sec-h span { font-size: 0.68rem; letter-spacing: 0.03em; }
+  .dk-list li { font-size: 0.68rem; padding: 0.24rem 0; gap: 0.3rem; }
+  .dk-tagrow .dk-tag { width: 4.2em; font-size: 0.6rem; }
+  .dk-tagrow .dk-bar { height: 0.42rem; }
+  .dk-metrics > div { flex: 1 1 3.6rem; padding: 0.24rem 0.1rem; }
+  .dk-metrics b { font-size: 0.9rem; }
+  .dk-metrics span { font-size: 0.6rem; }
+  .dk-foot { display: none; }
+}
+
+@media (max-width: 200px) {
+  .dk-metrics > div { flex: 1 1 100%; }
+  .dk-list li > .dk-dim { display: none; }
+  .dk-tagrow .dk-bar { display: none; }
+  .dk-tagrow .dk-tag { width: auto; flex: 1; text-align: left; }
+}
