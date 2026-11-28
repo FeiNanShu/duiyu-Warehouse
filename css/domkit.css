@@ -157,7 +157,6 @@ code { font-family: var(--dk-mono); font-size: 0.9em; background: var(--dk-bg-al
   margin-bottom: 0.5rem;
 }
 .dk-err { color: #a83232; font-size: 0.75rem; padding: 0.3rem 0; }
-.dk-err-inline { color: #a83232; font-weight: 700; }
 .dk-loading { color: var(--dk-gray); font-size: 0.74rem; padding: 0.4rem 0; }
 .dk-loading::after { content: "▍"; animation: dkblink 1s steps(2) infinite; }
 @keyframes dkblink { 50% { opacity: 0; } }
@@ -215,3 +214,40 @@ code { font-family: var(--dk-mono); font-size: 0.9em; background: var(--dk-bg-al
   z-index: 10;
 }
 .dk-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 站点面板 ---------- */
+.dk-sec { margin-top: 0.9rem; }
+.dk-sec-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: var(--dk-line);
+  padding-bottom: 0.15rem;
+  margin-bottom: 0.2rem;
+}
+.dk-sec-h span {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 0.76rem;
+}
+.dk-sec-h em { font-style: normal; font-size: 0.66rem; color: var(--dk-gray); }
+
+.dk-pg { color: var(--dk-ink); }
+.dk-pg:hover { text-decoration: underline; }
+.dk-num {
+  display: inline-block;
+  min-width: 2.2em;
+  text-align: right;
+  font-weight: 700;
+  color: var(--dk-gray);
+}
+.dk-list li { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+.dk-list li > .dk-pg { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dk-list li > .dk-dim, .dk-list li > .dk-num { flex: none; }
+
+.dk-tags { margin-top: 0.3rem; }
+.dk-tagrow { display: flex; align-items: center; gap: 0.4rem; margin: 0.22rem 0; }
+.dk-tagrow .dk-tag { flex: none; width: 5.4em; margin: 0; text-align: center; }
+.dk-bar { flex: 1; height: 0.5rem; background: var(--dk-bg-alt); border: 0.0625rem solid rgba(58, 82, 108, 0.25); }
+.dk-bar i { display: block; height: 100%; background: var(--dk-primary); border-right: 0.0625rem solid var(--dk-ink); }
+.dk-tagrow .dk-dim { flex: none; width: 2.4em; text-align: right; }
