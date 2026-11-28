@@ -1,7 +1,6 @@
 /* ============================================================
  * duiyu DOMKit —— 站点面板（全站统计 / 最近 / 排行 / 标签）
- * 数据层：Wikit GraphQL（CORS 开放、免 key）
- * 配色：取自站点主题 ap4-7.css 的 :root 令牌
+ * 数据层：Wikit GraphQL；配色取自站点主题 ap4-7.css 的 :root 令牌
  * ============================================================ */
 (function () {
   'use strict';
@@ -15,9 +14,7 @@
   var root, body;
   var state = { nodes: [], total: 0, ranks: null, note: '', err: '' };
 
-  /* ---------- 暗色：照站点主题令牌 ----------
-     样式表是异步到的，后到的 domkit.css 不能把暗色盖回去，
-     所以统一加 html 前缀抬高优先级。 */
+  /* 暗色：样式表是异步到的，加 html 前缀抬高优先级 */
   var DARK = [
     'html:root{',
     '--dk-bg:rgb(18,35,55);',
@@ -49,8 +46,9 @@
   function txt(s) {
     var t = String(s == null ? '' : s);
     for (var n = 0; n < 4; n++) {
-      var u = t.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'")
-        .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      var u = t.replace(/&#(\d+);/g, function (_, d) { return String.fromCharCode(+d); })
+        .replace(/&#x([0-9a-f]+);/gi, function (_, d) { return String.fromCharCode(parseInt(d, 16)); })
+        .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
         .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
       if (u === t) break;
       t = u;
@@ -92,7 +90,6 @@
       (tail ? '<span class="dk-dim">' + tail + '</span>' : '') + '</li>';
   }
 
-  /* ---------- 抓取：按 page 翻页直到 hasNextPage=false ---------- */
   function load() {
     state = { nodes: [], total: 0, ranks: null, note: '正在读取第 1 批…', err: '' };
     step(1);
@@ -102,13 +99,14 @@
     var q = '{arts:articles(wiki:"' + site + '",page:' + p + ',pageSize:' + PAGE_SIZE + ')' +
             '{nodes{page title rating comments lastmod created_at} pageInfo{total hasNextPage}}}';
     K.wikit(q, function (d, err) {
-      if (err) {
-        state.err = err;
+      if (err) { state.err = err; state.note = ''; render(); return; }
+      var a = (d && d.arts) || null;
+      if (!a) {
+        state.err = 'articles 返回空（端点可能不给这个站数据）';
         state.note = '';
         render();
         return;
       }
-      var a = (d && d.arts) || {};
       var got = a.nodes || [];
       for (var i = 0; i < got.length; i++) state.nodes.push(got[i]);
       state.total = (a.pageInfo && a.pageInfo.total) || state.nodes.length;

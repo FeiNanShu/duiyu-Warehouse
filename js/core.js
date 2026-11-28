@@ -1,7 +1,5 @@
 /* ============================================================
  * duiyu DOMKit core v2 —— 运行在 html 块自己的 frame 里
- * 事实：html 块文档在 *.wdfiles.com，与主站不同源，父页面也没有 JS。
- * 所以本核心里不存在 window.parent 访问，一切只在本 frame 内完成。
  * ============================================================ */
 (function () {
   'use strict';
@@ -10,15 +8,10 @@
   var K = w.DOMKIT = w.DOMKIT || {};
   if (K.__booted) return;
   K.__booted = true;
-  K.version = '20261129-5';
+  K.version = '20261129-6';
   K.BASE = w.__DK_BASE || 'https://feinanshu.github.io/duiyu-Warehouse/';
   K.doc = document;
-  K.wikitEndpoints = [
-    'https://wikit.unitreaty.org/apiv1/graphql',
-    'https://wikit.unitreaty.org/backrooms/apiv1/graphql'
-  ];
 
-  /* ---------- 身份：靠 referrer / ancestorOrigins 推 ---------- */
   var ref = document.referrer || '';
   var anc = (w.location.ancestorOrigins && w.location.ancestorOrigins.length)
     ? w.location.ancestorOrigins[0] : '';
@@ -45,7 +38,6 @@
   K.page = page;
   K.pageKnown = !!page;
 
-  /* ---------- 工具 ---------- */
   K.$ = function (sel, root) { return (root || document).querySelector(sel); };
   K.$$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
@@ -70,7 +62,7 @@
 
   K.loadCss = function (path) {
     var x = new XMLHttpRequest();
-    x.open('GET', K.BASE + path + '?v=' + K.version);
+    x.open('GET', K.BASE + path);
     x.onload = function () { if (x.status < 300) K.css(x.responseText); };
     x.onerror = function () { console.warn('[domkit] css 加载失败 ' + path); };
     x.send();
@@ -79,10 +71,6 @@
   var queue = [];
   K.register = function (fn) { queue.push(fn); };
 
-  /* ---------- 高度：借用 Wikidot 自己的 resize-iframe 协议 ----------
-   * 主站用一个同源小帧 /common--javascript/resize-iframe.html#<高度>/<块id>
-   * 去设置外层 iframe 的高度。块 id 就是本帧路径里 /local--html/<页面>/<块id>/ 的那一段。
-   */
   K.blockId = (function () {
     var m = location.pathname.match(/\/local--html\/[^\/]+\/([^\/]+)\//);
     return m ? m[1] : '';
@@ -90,7 +78,6 @@
 
   K.fit = function (hgt) {
     if (!K.blockId) return;
-    /* 让本帧按内容自然高度排版（内联样式优先级高于 CSS 类，防止样式表后到覆盖） */
     document.documentElement.style.height = 'auto';
     document.documentElement.style.overflow = 'visible';
     document.body.style.height = 'auto';
@@ -131,23 +118,41 @@
     t.__timer = setTimeout(function () { t.classList.remove('show'); }, 2400);
   };
 
-  /* ---------- Wikit GraphQL（CORS 开放、免 key） ---------- */
+  var GENERIC = 'https://wikit.unitreaty.org/apiv1/graphql';
+  var BACKROOMS = 'https://wikit.unitreaty.org/backrooms/apiv1/graphql';
+
+  K.endpoints = function () {
+    return (site === 'backroom-wiki-cn' || site === 'backrooms-wiki-cn')
+      ? [BACKROOMS, GENERIC]
+      : [GENERIC];
+  };
+
   var cache = {};
   K.wikit = function (query, cb) {
     var key = query.replace(/\s+/g, '');
     if (cache[key]) { cb(cache[key], null); return; }
 
-    var i = 0, done = false;
-    function tryOne() {
-      var ep = K.wikitEndpoints[i];
+    var eps = K.endpoints();
+    var ei = 0, tries = 0, done = false;
+    var MAX_TRIES = 3;
+    var TIMEOUT = 35000;
+
+    function attempt() {
+      var ep = eps[ei];
       var finished = false;
       var timer = setTimeout(function () {
         if (finished) return;
         finished = true;
-        i++;
-        if (i < K.wikitEndpoints.length) tryOne();
-        else if (!done) { done = true; cb(null, 'timeout'); }
-      }, 30000);
+        retry('timeout');
+      }, TIMEOUT);
+
+      function retry(msg) {
+        tries++;
+        if (!done && tries < MAX_TRIES) { setTimeout(attempt, 1500); return; }
+        if (ei + 1 < eps.length) { ei++; tries = 0; attempt(); return; }
+        done = true;
+        cb(null, msg);
+      }
 
       fetch(ep, {
         method: 'POST',
@@ -158,11 +163,8 @@
         finished = true; clearTimeout(timer);
         var json = null;
         try { json = JSON.parse(txt); } catch (e) {}
-        if (!json || json.errors) {
-          i++;
-          if (i < K.wikitEndpoints.length) { tryOne(); return; }
-          done = true;
-          cb(null, (json && json.errors && json.errors[0].message) || 'bad response');
+        if (!json || json.errors || !json.data) {
+          retry((json && json.errors && json.errors[0] && json.errors[0].message) || 'bad response');
           return;
         }
         cache[key] = json.data;
@@ -170,12 +172,10 @@
       }).catch(function (err) {
         if (finished) return;
         finished = true; clearTimeout(timer);
-        i++;
-        if (i < K.wikitEndpoints.length) tryOne();
-        else { done = true; cb(null, (err && err.message) || 'fetch failed'); }
+        retry((err && err.message) || 'fetch failed');
       });
     }
-    tryOne();
+    attempt();
   };
 
   K.log = function () {
