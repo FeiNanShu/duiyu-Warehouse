@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOMKit · 站点面板预览</title>
+<style>
+  html,body{margin:0;padding:0;background:#121e30;}
+  .page{max-width:520px;margin:0 auto;padding:14px 12px 40px;}
+  .tip{font:12px/1.7 system-ui,"Microsoft YaHei",sans-serif;color:#6d8fae;padding:6px 2px 12px;}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="tip">本页直接跑仓库里的 js/core.js + js/modules/index.js（GitHub Pages 版），不依赖 Wikidot 帧。</div>
+  <div id="domkit"></div>
+</div>
+<script>
+(function () {
+  var SITE = 'rooms-wiki-cn';
+  function load(p, cb, fail) {
+    fetch(p, { cache: 'no-store' }).then(function (r) {
+      if (r.status >= 400) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(cb).catch(fail);
+  }
+  function fail(e) {
+    var b = document.getElementById('domkit');
+    b.innerHTML = '<div style="padding:.6rem;font:12px/1.6 system-ui,sans-serif;color:#ff8a80">加载失败：' + e.message + '</div>';
+  }
+  load('js/core.js', function (c1) {
+    (new Function(c1))();
+    if (window.DOMKIT) {
+      window.DOMKIT.site = SITE;
+      window.__DK_BASE = location.origin + location.pathname.replace(/\/[^\/]*$/, '/');
+    }
+    load('js/modules/index.js', function (c2) {
+      (new Function(c2))();
+      if (window.DOMKIT) window.DOMKIT.run();
+    }, fail);
+  }, fail);
+})();
+</script>
+</body>
+</html>
