@@ -178,7 +178,7 @@
   font-weight: 600;
 }
 .infoblock::before {
-  content: "\u24d8";
+  content: "ⓘ";
   margin-right: 0.25rem;
 }
 .bettercollap .collapsible-block {
@@ -349,11 +349,11 @@ a.footnoteref:hover {
   color: rgb(var(--ap-dark-a));
 }
 .bettercollap .collapsible-block-folded .collapsible-block-link::before {
-  content: "\uff0b";
+  content: "＋";
   margin-right: 0.4em;
 }
 .bettercollap .collapsible-block-unfolded .collapsible-block-link::before {
-  content: "\uff0d";
+  content: "－";
   margin-right: 0.4em;
 }
 .bettercollap .collapsible-block-content {
