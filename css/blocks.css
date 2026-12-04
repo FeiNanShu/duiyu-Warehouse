@@ -404,6 +404,28 @@ a.footnoteref:hover {
 #page-content .dark-styled-quote hr {
   background-color: rgba(var(--ap-white-m));
 }
+#page-content .blockquote {
+  background-color: rgb(var(--ap-pale-m));
+  color: rgb(var(--ap-black-m));
+  border: 1px solid rgb(var(--ap-black-m));
+  border-left: 0.5rem solid rgb(var(--ap-dark-a));
+  border-radius: 2px;
+  padding: 0.5rem 1rem;
+  margin: 0.5rem 0 0.5rem 0.25rem;
+}
+#page-content .blockquote.darkblock {
+  background-color: rgb(var(--ap-gray-m));
+  color: rgb(var(--ap-white-m));
+}
+blockquote {
+  background: rgb(var(--ap-pale-m));
+  color: rgb(var(--ap-black-m));
+  border: 1px solid rgb(var(--ap-black-m));
+  border-left: 0.5rem solid rgb(var(--ap-dark-a));
+  border-radius: 2px;
+  padding: 0.5rem 1rem;
+  margin: 0.5rem 0 0.5rem 0.25rem;
+}
 @media only screen and (max-width: 480px) {
   #page-content .lightblock,
   #page-content .darkblock {
