@@ -85,7 +85,7 @@
   text-decoration: none;
 }
 #page-content .page-rate-widget-box .rateup a::before {
-  content: "\uff0b";
+  content: "＋";
   font-family: var(--ap-body-font);
   font-size: 16px;
   font-weight: 900;
@@ -93,7 +93,7 @@
   text-decoration: none;
 }
 #page-content .page-rate-widget-box .ratedown a::before {
-  content: "\uff0d";
+  content: "－";
   font-family: var(--ap-body-font);
   font-size: 16px;
   font-weight: 900;
@@ -101,7 +101,7 @@
   text-decoration: none;
 }
 #page-content .page-rate-widget-box .cancel a::before {
-  content: "\u00d7";
+  content: "×";
   font-family: var(--ap-body-font);
   font-size: 17px;
   font-weight: 900;
