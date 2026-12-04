@@ -1,0 +1,273 @@
+body div.rate-box-with-credit-button {
+  display: inline-flex;
+  align-items: stretch;
+  height: 35px;
+  box-sizing: border-box;
+  border: 1px solid rgb(var(--ap-black-m));
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgb(var(--ap-white-m));
+  font-family: var(--ap-body-font);
+  vertical-align: middle;
+}
+body div.rate-box-with-credit-button > div.page-rate-widget-box {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+body div.page-rate-widget-box {
+  display: inline-flex;
+  align-items: stretch;
+  height: 35px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgb(var(--ap-black-m));
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgb(var(--ap-white-m));
+  vertical-align: middle;
+}
+body div.page-rate-widget-box .rate-points {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0 12px;
+  background: rgb(var(--ap-pale-m));
+  color: rgb(var(--ap-black-m));
+  border: 0;
+  border-right: 1px solid rgb(var(--ap-black-m));
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+}
+body div.page-rate-widget-box .rate-points .number {
+  margin-left: 4px;
+  color: rgb(var(--ap-dark-a));
+  font-size: 15px;
+  font-weight: 900;
+  text-decoration: none;
+}
+body div.page-rate-widget-box .rateup,
+body div.page-rate-widget-box .ratedown,
+body div.page-rate-widget-box .cancel {
+  display: block;
+  width: 35px;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid rgb(var(--ap-light-m));
+  background: rgb(var(--ap-white-m));
+  text-align: center;
+  text-decoration: none;
+}
+body div.page-rate-widget-box .rateup a,
+body div.page-rate-widget-box .ratedown a,
+body div.page-rate-widget-box .cancel a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgb(var(--ap-black-m));
+  font-size: 0;
+  font-weight: 900;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+body div.page-rate-widget-box .rateup a:hover,
+body div.page-rate-widget-box .ratedown a:hover,
+body div.page-rate-widget-box .cancel a:hover {
+  color: rgb(var(--ap-white-m));
+  text-decoration: none;
+}
+body div.page-rate-widget-box .rateup a::before {
+  content: "＋";
+  font-family: var(--ap-body-font);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  text-decoration: none;
+}
+body div.page-rate-widget-box .ratedown a::before {
+  content: "－";
+  font-family: var(--ap-body-font);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  text-decoration: none;
+}
+body div.page-rate-widget-box .cancel a::before {
+  content: "×";
+  font-family: var(--ap-body-font);
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1;
+  text-decoration: none;
+}
+body div.page-rate-widget-box .rateup:hover,
+body div.page-rate-widget-box .ratedown:hover,
+body div.page-rate-widget-box .cancel:hover {
+  background: rgb(var(--ap-medium-a));
+}
+body div.page-rate-widget-box .rateup a:active,
+body div.page-rate-widget-box .ratedown a:active,
+body div.page-rate-widget-box .cancel a:active {
+  background: rgb(var(--ap-dark-a));
+  color: rgb(var(--ap-white-m));
+  text-decoration: none;
+}
+body div.rate-box-with-credit-button .creditButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid rgb(var(--ap-light-m));
+  background: rgb(var(--ap-white-m));
+  text-align: center;
+  text-decoration: none;
+}
+body div.rate-box-with-credit-button .creditButton p {
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}
+body div.rate-box-with-credit-button .creditButton a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: rgb(var(--ap-gray-m));
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+body div.rate-box-with-credit-button .creditButton a:hover {
+  color: rgb(var(--ap-dark-a));
+  text-decoration: none;
+}
+body div.rate-box-with-credit-button .creditButton:hover {
+  background: rgb(var(--ap-pale-m));
+}
+@media only screen and (max-width: 480px) {
+  body div.page-rate-widget-box .rate-points {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  body div.page-rate-widget-box .rateup,
+  body div.page-rate-widget-box .ratedown,
+  body div.page-rate-widget-box .cancel,
+  body div.rate-box-with-credit-button .creditButton {
+    width: 32px;
+  }
+}
+#page-content div.creditRate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  float: right;
+  margin: 0 1em 10px 0;
+  padding: 0;
+}
+#page-content div.creditRate > li {
+  display: inline-block;
+  list-style: none;
+  line-height: normal;
+}
+#page-content div.creditRate > li > br {
+  display: none;
+}
+#page-content div.rate-box-with-credit-button {
+  background: rgb(var(--ap-white-m));
+  border: 1px solid rgb(var(--ap-black-m));
+  border-radius: 2px;
+  box-shadow: none;
+}
+#page-content div.rate-box-with-credit-button .cancel {
+  border-right: 0;
+}
+#page-content div.rate-box-with-credit-button .creditButton {
+  display: inline-block;
+  height: 100%;
+}
+#page-content div.rate-box-with-credit-button .creditButton p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 0;
+}
+#page-content div.rate-box-with-credit-button .creditButton p a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid rgb(var(--ap-light-m));
+  background: transparent;
+  font-family: FontAwesome;
+  font-size: 14px;
+  line-height: 1;
+  color: rgb(var(--ap-gray-m));
+  text-decoration: none;
+}
+#page-content div.rate-box-with-credit-button .creditButton p a:hover {
+  color: rgb(var(--ap-dark-a));
+  text-decoration: none;
+}
+#page-content div.rate-box-with-credit-button .creditButton:hover {
+  background: rgb(var(--ap-pale-m));
+}
+#u-credit-view .modalbox {
+  background: rgb(var(--ap-white-m));
+  border: 1px solid rgb(var(--ap-black-m));
+  border-radius: 2px;
+  box-shadow: none;
+}
+#u-credit-view .modalbox > div:first-child {
+  background: rgb(var(--ap-pale-m));
+  border-bottom: 1px solid rgb(var(--ap-black-m));
+}
+#u-credit-view .modalbox > div:first-child > h2 {
+  color: rgb(var(--ap-black-m));
+}
+#u-credit-view .modalbox .close-credits a {
+  color: rgb(var(--ap-gray-m));
+  text-decoration: none;
+}
+#u-credit-view .modalbox .close-credits a:hover {
+  color: rgb(var(--ap-dark-a));
+}
+#u-credit-view .fader {
+  background: rgba(0, 0, 0, 0.5);
+}
+@media only screen and (max-width: 480px) {
+  #page-content div.creditRate {
+    margin-right: 0.25em;
+  }
+  #page-content div.rate-box-with-credit-button .creditButton p a {
+    width: 32px;
+  }
+}
