@@ -396,7 +396,20 @@
   margin-top: 116px;
 }
 #account-options {
-  top: 116px;
+  top: 34px;
+  right: 10px;
+  width: 10vw;
+  min-width: 84px;
+  max-width: 140px;
+  box-sizing: border-box;
+}
+#account-options ul {
+  min-width: 0;
+  padding: 4px;
+}
+#account-options li > a {
+  padding: 4px 8px;
+  font-size: 12px;
 }
 #header #top-bar .top-bar,
 #header #top-bar .mobile-top-bar {
