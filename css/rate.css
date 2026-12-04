@@ -3,8 +3,8 @@ body div.rate-box-with-credit-button {
   align-items: stretch;
   height: 35px;
   box-sizing: border-box;
-  border: 0;
-  box-shadow: 0 2px 0 0 rgb(var(--ap-gray-m));
+  border: 1px solid rgb(var(--ap-light-m));
+  box-shadow: 0 2px 0 0 rgb(var(--ap-dark-a));
   border-radius: 2px;
   overflow: hidden;
   background: rgb(var(--ap-white-m));
@@ -25,8 +25,8 @@ body div.page-rate-widget-box {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  border: 0;
-  box-shadow: 0 2px 0 0 rgb(var(--ap-gray-m));
+  border: 1px solid rgb(var(--ap-light-m));
+  box-shadow: 0 2px 0 0 rgb(var(--ap-dark-a));
   border-radius: 2px;
   overflow: hidden;
   background: rgb(var(--ap-white-m));
@@ -38,10 +38,10 @@ body div.page-rate-widget-box .rate-points {
   height: 100%;
   box-sizing: border-box;
   padding: 0 12px;
-  background: rgb(var(--ap-pale-m));
-  color: rgb(var(--ap-black-m));
+  background: rgb(var(--ap-dark-a));
+  color: rgb(var(--ap-white-m));
   border: 0;
-  border-right: 1px solid rgb(var(--ap-light-m));
+  border-right: 1px solid rgb(var(--ap-dark-a));
   font-size: 13px;
   font-weight: 700;
   line-height: 1;
@@ -50,7 +50,7 @@ body div.page-rate-widget-box .rate-points {
 }
 body div.page-rate-widget-box .rate-points .number {
   margin-left: 4px;
-  color: rgb(var(--ap-dark-a));
+  color: rgb(var(--ap-white-m));
   font-size: 15px;
   font-weight: 900;
   text-decoration: none;
@@ -83,7 +83,7 @@ body div.page-rate-widget-box .cancel a {
   padding: 0;
   border: 0;
   background: transparent;
-  color: rgb(var(--ap-black-m));
+  color: rgb(var(--ap-gray-m));
   font-size: 0;
   font-weight: 900;
   line-height: 1;
@@ -199,9 +199,9 @@ body div.rate-box-with-credit-button .creditButton:hover {
 }
 #page-content div.rate-box-with-credit-button {
   background: rgb(var(--ap-white-m));
-  border: 0;
+  border: 1px solid rgb(var(--ap-light-m));
   border-radius: 2px;
-  box-shadow: 0 2px 0 0 rgb(var(--ap-gray-m));
+  box-shadow: 0 2px 0 0 rgb(var(--ap-dark-a));
 }
 #page-content div.rate-box-with-credit-button .cancel {
   border-right: 0;
