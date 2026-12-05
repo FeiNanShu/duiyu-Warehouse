@@ -246,7 +246,7 @@
    margin: 0;
 }
 #side-bar .menu-item p{font-size:0}
-#side-bar .menu-item a{white-space:nowrap;font-size:20px;margin:0 .3em}
+#side-bar .menu-item a{white-space:nowrap;font-size:1em;margin:0 .3em}
 #top-bar div.top-bar > ul > li > ul > li,
 #top-bar div.mobile-top-bar > ul > li > ul > li {
         background: rgba(var(--ap-medium-a), 0.75);
@@ -301,7 +301,7 @@
   line-height: 1.7;
 }
 .owindow > .content h1 {
-  font-size: 20px;
+  font-size: 1em;
   margin: 0 0 10px;
   color: rgb(var(--ap-dark-a));
 }
@@ -360,7 +360,7 @@
   border-radius: 2px;
   color: rgb(var(--ap-black-m));
   padding: 14px;
-  font-size: 20px;
+  font-size: 1em;
 }
 .warning-top-box {
   background: rgb(var(--ap-pale-m));
