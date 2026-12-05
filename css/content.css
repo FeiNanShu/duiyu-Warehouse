@@ -796,3 +796,45 @@ h6 {
     padding: 0.3em 0.45em;
   }
 }
+#page-content .siteItems {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  background-size: auto 86%;
+  background-origin: content-box;
+  background-clip: border-box;
+  padding-left: 6rem;
+  padding-right: 0.9rem;
+}
+#page-content .siteItems p {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+#page-content .siteItems a.siteText {
+  display: block;
+  position: static;
+  top: 0;
+  padding: 0;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+@media only screen and (max-width: 600px) {
+  #page-content .sitesOut > div {
+    flex-direction: column;
+  }
+  #page-content .sitesOut > div > div {
+    width: 100%;
+  }
+  #page-content .siteItems {
+    background-size: auto 74%;
+    padding-left: 4.4rem;
+    padding-right: 0.7rem;
+  }
+  #page-content .siteItems a.siteText {
+    font-size: 1.05rem;
+  }
+}
