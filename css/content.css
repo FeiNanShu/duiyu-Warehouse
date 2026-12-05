@@ -219,9 +219,28 @@
 }
 #header #top-bar .top-bar > ul > li > ul > li > a:hover,
 #header #top-bar .mobile-top-bar > ul > li > ul > li > a:hover {
-  background: rgba(var(--ap-white-m), 0.22);
   color: rgb(var(--ap-white-m));
   text-decoration: none;
+}
+#top-bar div.mobile-top-bar > ul > li > ul > li > a {
+  position: relative;
+  overflow: hidden;
+}
+#top-bar div.mobile-top-bar > ul > li > ul > li > a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 150%;
+  width: 200%;
+  height: 100%;
+  transform: skew(50deg, 0);
+  transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+  background-color: rgb(var(--ap-dark-a));
+}
+#top-bar div.mobile-top-bar > ul > li > ul > li > a:hover::before,
+#top-bar div.mobile-top-bar > ul > li > ul > li > a:active::before {
+  left: -5rem;
 }
 #search-top-box input.button {
   background: rgb(var(--ap-dark-a));
