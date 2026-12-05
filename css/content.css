@@ -557,20 +557,20 @@ div.image-block .image-caption > p {
   margin: 0;
   padding: 0;
 }
-div.scp-image-block.block-right,
-div.image-block.block-right {
+div.scp-image-block.right,
+div.image-block.right {
   float: right;
   clear: right;
   margin: 0 0 1em 2em;
 }
-div.scp-image-block.block-left,
-div.image-block.block-left {
+div.scp-image-block.left,
+div.image-block.left {
   float: left;
   clear: left;
   margin: 0 2em 1em 0;
 }
-div.scp-image-block.block-center,
-div.image-block.block-center {
+div.scp-image-block.center,
+div.image-block.center {
   margin-left: auto;
   margin-right: auto;
 }
