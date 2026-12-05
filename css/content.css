@@ -118,7 +118,7 @@
     width: 50%;
   }
 }
-@media only screen and (max-width: 480px) {
+@media only screen and (max-width: 600px) {
   #page-options-bottom > a.btn,
   #page-options-bottom-2 > a.btn {
     height: 28px;
