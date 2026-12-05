@@ -1,0 +1,70 @@
+#page-content .yui-navset {
+  margin: 16px 0;
+}
+#page-content .yui-navset .yui-nav {
+  display: flex;
+  flex-wrap: wrap;
+  zoom: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid rgb(var(--ap-dark-a));
+  background: none;
+  list-style: none;
+}
+#page-content .yui-navset .yui-nav li {
+  display: block;
+  margin: 0 6px -2px 0;
+  padding: 0;
+  border: 1px solid rgb(var(--ap-light-m));
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  background: rgb(var(--ap-pale-m));
+  list-style: none;
+}
+#page-content .yui-navset .yui-nav li a {
+  display: block;
+  margin: 0;
+  padding: 7px 16px;
+  border: 0;
+  background: none;
+  color: rgb(var(--ap-gray-m));
+  font-family: var(--ap-body-font);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#page-content .yui-navset .yui-nav li a em {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-style: normal;
+  font-size: inherit;
+  font-weight: inherit;
+}
+#page-content .yui-navset .yui-nav li:hover {
+  background: rgb(var(--ap-pale-a));
+  border-color: rgb(var(--ap-medium-a));
+}
+#page-content .yui-navset .yui-nav li:hover a {
+  color: rgb(var(--ap-dark-a));
+}
+#page-content .yui-navset .yui-nav li.selected {
+  background: rgb(var(--ap-dark-a));
+  border-color: rgb(var(--ap-dark-a));
+}
+#page-content .yui-navset .yui-nav li.selected a {
+  color: rgb(var(--ap-white-m));
+}
+#page-content .yui-navset .yui-content {
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid rgb(var(--ap-light-m));
+  border-top: 0;
+  border-radius: 0 0 2px 2px;
+  background: rgb(var(--ap-white-m));
+}
