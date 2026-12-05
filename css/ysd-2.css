@@ -39,3 +39,6 @@ div.image-block.block-left {
   width: auto;
   max-width: 100% !important;
 }
+:root {
+  --logo-image: url("../image/jjjj.svg");
+}
