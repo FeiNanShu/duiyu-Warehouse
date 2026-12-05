@@ -110,19 +110,19 @@ tt,
 .code {
   font-family: var(--ap-mono-font);
 }
-body a {
-  text-decoration: none;
+:where(body a) {
+  text-decoration: underline;
   font-weight: bold;
   color: rgb(var(--ap-link-a));
 }
-body a:hover {
+:where(body a):hover {
   color: rgb(var(--ap-link-hover-a));
 }
-body a:visited {
+:where(body a):visited {
   color: rgb(var(--ap-link-visited-a));
 }
-body a.newpage,
-body a.unresolved {
+:where(body a.newpage),
+:where(body a.unresolved) {
   color: rgb(var(--ap-link-a));
 }
 #footer {
@@ -147,15 +147,15 @@ body a.unresolved {
 #page-content {
   min-height: 30rem;
 }
-a {
-  text-decoration: none;
+:where(a) {
+  text-decoration: underline;
   color: rgb(var(--ap-link-a));
   font-weight: bold;
 }
-a:hover {
+:where(a):hover {
   color: rgb(var(--ap-link-hover-a));
 }
-a:visited {
+:where(a):visited {
   color: rgb(var(--ap-link-visited-a));
 }
 #header {
