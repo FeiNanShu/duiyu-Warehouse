@@ -102,7 +102,7 @@ body {
   background-color: rgb(var(--ap-white-m));
   color: rgb(var(--ap-black-m));
   font-family: var(--ap-body-font);
-  font-size: 18px;
+  font-size: 16px;
 }
 code,
 pre,
