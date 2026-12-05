@@ -474,8 +474,8 @@ blockquote {
   color: rgba(0, 0, 0, 0);
 }
 .text-block {
-  background: rgb(var(--black-monochrome));
-  color: rgb(var(--black-monochrome));
+  background: rgb(var(--ap-black-m));
+  color: rgb(var(--ap-black-m));
 }
 .text-blur {
   filter: blur(0.3em);
@@ -487,7 +487,7 @@ blockquote {
   transition-property: background, transform, color;
 }
 .text-blank.text-hoverback:hover {
-  color: rgb(var(--black-monochrome));
+  color: rgb(var(--ap-black-m));
 }
 .text-block.text-hoverback:hover {
   background: transparent;
