@@ -773,16 +773,20 @@ h6 {
 }
 #page-content .collapsible-block-folded .collapsible-block-link::before,
 #page-content .collapsible-block-unfolded-link .collapsible-block-link::before {
+  content: "";
+  display: block;
   flex: 0 0 auto;
-  color: rgb(var(--ap-dark-a));
-  font-size: 1.25em;
-  line-height: 1;
+  width: 0;
+  height: 0;
+  border-style: solid;
 }
 #page-content .collapsible-block-folded .collapsible-block-link::before {
-  content: "▸";
+  border-width: 0.42em 0 0.42em 0.7em;
+  border-color: transparent transparent transparent rgb(var(--ap-dark-a));
 }
 #page-content .collapsible-block-unfolded-link .collapsible-block-link::before {
-  content: "▾";
+  border-width: 0.7em 0.42em 0 0.42em;
+  border-color: rgb(var(--ap-dark-a)) transparent transparent transparent;
 }
 @media only screen and (max-width: 600px) {
   #page-content .forum-start-box .forum-group table {
