@@ -1,0 +1,16 @@
+div.scp-image-block.block-right,
+div.image-block.block-right {
+  float: right;
+  clear: right;
+  margin: 0 0 1em 2em;
+  width: auto;
+  max-width: 100%;
+}
+div.scp-image-block.block-left,
+div.image-block.block-left {
+  float: left;
+  clear: left;
+  margin: 0 2em 1em 0;
+  width: auto;
+  max-width: 100%;
+}
