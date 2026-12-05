@@ -525,20 +525,10 @@ rt {
 }
 div.scp-image-block,
 div.image-block {
-  display: flex;
-  flex-flow: column;
-  align-items: center;
-  gap: 1px;
-  min-width: 30%;
-  max-width: 100%;
   box-sizing: border-box;
-  border: 0;
-  background: rgb(var(--ap-white-m));
-}
-div.scp-image-block *,
-div.image-block * {
-  border: 0;
-  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  line-height: 0;
 }
 div.scp-image-block.block-right,
 div.image-block.block-right {
@@ -574,12 +564,13 @@ div.image-block .image-caption {
   box-sizing: border-box;
   width: 100%;
   background: rgb(var(--ap-pale-m));
+  border-top: 1px solid rgb(var(--ap-light-m));
   color: rgb(var(--ap-black-m));
-  font-size: 0.9em;
+  font-size: 0.78em;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.2;
   text-align: center;
-  padding: 0.5ex 0.5ch 1ex;
+  padding: 0.22ex 0.6ch 0.3ex;
 }
 div.scp-image-block .scp-image-caption > p,
 div.image-block .image-caption > p {
