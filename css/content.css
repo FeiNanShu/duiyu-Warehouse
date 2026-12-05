@@ -641,3 +641,17 @@ div.image-block.block-center {
 .with-shadow-sm {
   box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.18);
 }
+#page-title,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+}
+#page-title {
+  padding-bottom: 0.1rem;
+  border-bottom: 0.2rem solid rgb(var(--ap-gray-m));
+  margin-bottom: 0.5rem;
+}
