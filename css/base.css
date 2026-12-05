@@ -41,53 +41,6 @@
   --ap-btn-info-bg: var(--ap-top-light-a);
   --ap-btn-info-border: var(--ap-medium-a);
 
-  --white-monochrome: var(--ap-white-m);
-  --pale-gray-monochrome: var(--ap-pale-m);
-  --light-pale-gray-monochrome: var(--ap-pale-m);
-  --very-light-gray-monochrome: var(--ap-light-m);
-  --light-gray-monochrome: var(--ap-light-m);
-  --gray-monochrome: var(--ap-gray-m);
-  --dark-gray-monochrome: var(--ap-black-m);
-  --black-monochrome: var(--ap-black-m);
-
-  --pale-accent: var(--ap-bright-a);
-  --bright-accent: var(--ap-medium-a);
-  --medium-accent: var(--ap-medium-a);
-  --dark-accent: var(--ap-dark-a);
-  --alt-accent: var(--ap-top-light-a);
-
-  --link-color: var(--ap-link-a);
-  --visited-link-color: var(--ap-link-visited-a);
-  --hover-link-color: var(--ap-link-hover-a);
-  --newpage-color: var(--ap-link-a);
-
-  --swatch-primary: var(--ap-medium-a);
-  --swatch-primary-darker: var(--ap-dark-a);
-  --swatch-primary-darkest: var(--ap-black-m);
-  --swatch-text-dark: var(--ap-black-m);
-  --swatch-text-light: var(--ap-white-m);
-  --swatch-text-general: var(--ap-black-m);
-  --swatch-border-color: var(--ap-black-m);
-  --swatch-topmenu-border-color: var(--ap-medium-a);
-  --swatch-topmenu-bg-color: var(--ap-gray-m);
-
-  --tables-header-bg: var(--ap-dark-a);
-  --tables-header-txt: var(--ap-white-m);
-  --tables-body-bg: var(--ap-white-m);
-  --tables-body-txt: var(--ap-black-m);
-  --tables-border: var(--ap-light-m);
-
-  --blockquote-bg-color: var(--ap-pale-m);
-  --blockquote-border-color: var(--ap-black-m);
-
-  --ui-button-bg: var(--ap-medium-a);
-  --ui-button-txt: var(--ap-white-m);
-  --ui-button-hover-bg: var(--ap-dark-a);
-  --ui-button-hover-txt: var(--ap-white-m);
-
-  --footer-bg-color: var(--ap-medium-a);
-  --footer-text-color: var(--ap-white-m);
-
   --lh-red: 192, 57, 43;
   --lh-blue: 41, 128, 185;
   --lh-green: 39, 174, 96;
@@ -95,7 +48,7 @@
   --lh-purple: 142, 68, 173;
   --lh-orange: 230, 126, 34;
   --lh-yellow: 241, 196, 15;
-  --lh-highlighter: var(--bright-accent);
+  --lh-highlighter: var(--ap-medium-a);
 }
 body {
   background-attachment: fixed;
