@@ -23,7 +23,7 @@
   --ap-diagonal-stripes: linear-gradient(transparent 0);
 
   --ap-body-font: "Source Han Sans SC", "Source Han Sans CN", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", Verdana, sans-serif;
-  --ap-header-font: "Source Han Sans SC", "Source Han Sans CN", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
+  --ap-header-font: "ZCOOL KuaiLe", "Source Han Sans SC", "Source Han Sans CN", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
   --ap-title-font: "Source Han Sans SC", "Source Han Sans CN", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
   --ap-mono-font: "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", SimSun, serif;
 
@@ -193,6 +193,7 @@ a:visited {
 }
 #header h1 > a::before {
   content: "The Multirooms";
+  font-family: var(--ap-header-font);
   color: rgb(var(--ap-white-m));
   text-shadow: 1px 1px 1px rgba(var(--ap-black-m), 0.6);
   font-weight: 700;
