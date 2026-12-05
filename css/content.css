@@ -546,6 +546,8 @@ div.image-block.block-left {
 }
 div.scp-image-block.block-center,
 div.image-block.block-center {
+  display: table;
+  width: auto;
   max-width: 100%;
   margin-left: auto;
   margin-right: auto;
@@ -557,20 +559,31 @@ div.image-block img {
   max-width: 100%;
   border: 0;
 }
+div.scp-image-block img[style*="width"],
+div.image-block img[style*="width"] {
+  width: 100% !important;
+}
+div.scp-image-block.block-center img,
+div.image-block.block-center img {
+  width: auto !important;
+  max-width: 100%;
+}
 div.scp-image-block .scp-image-caption,
 div.scp-image-block .image-caption,
 div.image-block .scp-image-caption,
 div.image-block .image-caption {
   box-sizing: border-box;
-  width: 100%;
+  width: 100% !important;
   background: rgb(var(--ap-pale-m));
-  border-top: 1px solid rgb(var(--ap-light-m));
+  border: 2px solid rgb(var(--ap-light-m));
+  border-radius: 2px;
   color: rgb(var(--ap-black-m));
   font-size: 0.78em;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
   padding: 0.22ex 0.6ch 0.3ex;
+  margin: 3px 0 0;
 }
 div.scp-image-block .scp-image-caption > p,
 div.image-block .image-caption > p {
