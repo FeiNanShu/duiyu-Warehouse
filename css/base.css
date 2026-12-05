@@ -63,19 +63,19 @@ tt,
 .code {
   font-family: var(--ap-mono-font);
 }
-:where(body a) {
-  text-decoration: underline;
+body a {
+  text-decoration: none;
   font-weight: bold;
   color: rgb(var(--ap-link-a));
 }
-:where(body a):hover {
+body a:hover {
   color: rgb(var(--ap-link-hover-a));
 }
-:where(body a):visited {
+body a:visited {
   color: rgb(var(--ap-link-visited-a));
 }
-:where(body a.newpage),
-:where(body a.unresolved) {
+body a.newpage,
+body a.unresolved {
   color: rgb(var(--ap-link-a));
 }
 #footer {
@@ -100,15 +100,15 @@ tt,
 #page-content {
   min-height: 30rem;
 }
-:where(a) {
-  text-decoration: underline;
+a {
+  text-decoration: none;
   color: rgb(var(--ap-link-a));
   font-weight: bold;
 }
-:where(a):hover {
+a:hover {
   color: rgb(var(--ap-link-hover-a));
 }
-:where(a):visited {
+a:visited {
   color: rgb(var(--ap-link-visited-a));
 }
 #header {
