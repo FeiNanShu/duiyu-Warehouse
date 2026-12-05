@@ -246,7 +246,7 @@
    margin: 0;
 }
 #side-bar .menu-item p{font-size:0}
-#side-bar .menu-item a{white-space:nowrap;font-size:1em;margin:0 .3em}
+#side-bar .menu-item a{white-space:nowrap;font-size:16px;margin:0 .3em}
 #top-bar div.top-bar > ul > li > ul > li,
 #top-bar div.mobile-top-bar > ul > li > ul > li {
         background: rgba(var(--ap-medium-a), 0.75);
