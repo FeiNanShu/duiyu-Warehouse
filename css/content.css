@@ -583,7 +583,7 @@ div.image-block .image-caption {
   line-height: 1.2;
   text-align: center;
   padding: 0.22ex 0.6ch 0.3ex;
-  margin: 3px 0 0;
+  margin: 0;
 }
 div.scp-image-block .scp-image-caption > p,
 div.image-block .image-caption > p {
@@ -684,4 +684,109 @@ h6 {
   padding-bottom: 0.1rem;
   border-bottom: 0.2rem solid rgb(var(--ap-gray-m));
   margin-bottom: 0.5rem;
+}
+#page-content table.wiki-content-table {
+  border-spacing: 0;
+  border-collapse: collapse;
+  background: rgb(var(--ap-white-m));
+  color: rgb(var(--ap-black-m));
+  margin: 0.5em auto;
+  display: table;
+}
+#page-content table.wiki-content-table th {
+  background: rgb(var(--ap-gray-m));
+  color: rgb(var(--ap-white-m));
+  font-weight: 700;
+  text-align: center;
+  padding: 0.5em 1em;
+}
+#page-content table.wiki-content-table td {
+  padding: 0.5em;
+}
+#page-content table.wiki-content-table th,
+#page-content table.wiki-content-table td {
+  border: 1px solid rgb(var(--ap-light-m));
+}
+#page-content table.wiki-content-table tr {
+  border: none;
+}
+#page-content .forum-start-box .forum-group {
+  border: 2px solid rgb(var(--ap-light-m));
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgb(var(--ap-white-m));
+  margin: 0.8em auto;
+  box-sizing: border-box;
+}
+#page-content .forum-start-box .forum-group .head {
+  background: rgb(var(--ap-dark-a));
+  color: rgb(var(--ap-white-m));
+  padding: 0.5em 0.8em;
+}
+#page-content .forum-start-box .forum-group .head .title {
+  color: rgb(var(--ap-white-m));
+  font-weight: 700;
+}
+#page-content .forum-start-box .forum-group .head .description {
+  color: rgb(var(--ap-bright-a));
+  font-size: 0.85em;
+}
+#page-content .forum-start-box .forum-group table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  background: rgb(var(--ap-white-m));
+}
+#page-content .forum-start-box .forum-group table tr.head td {
+  background: rgb(var(--ap-pale-m));
+  color: rgb(var(--ap-black-m));
+  font-weight: 700;
+  white-space: nowrap;
+}
+#page-content .forum-start-box .forum-group table td {
+  border: 1px solid rgb(var(--ap-light-m));
+  vertical-align: top;
+  padding: 0.4em 0.6em;
+}
+#page-content .forum-start-box .forum-group table td.name .title a {
+  color: rgb(var(--ap-link-a));
+  font-weight: 700;
+}
+#page-content .forum-start-box .forum-group table td.name .description {
+  color: rgb(var(--ap-gray-m));
+  font-size: 0.85em;
+}
+#page-content .collapsible-block-folded .collapsible-block-link,
+#page-content .collapsible-block-unfolded-link .collapsible-block-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  background: rgb(var(--ap-pale-m));
+  border: 2px solid rgb(var(--ap-light-m));
+  border-radius: 2px;
+  color: rgb(var(--ap-black-m));
+  font-weight: 700;
+  padding: 0.35em 0.7em;
+  text-decoration: none;
+}
+#page-content .collapsible-block-folded .collapsible-block-link::before,
+#page-content .collapsible-block-unfolded-link .collapsible-block-link::before {
+  color: rgb(var(--ap-dark-a));
+  font-size: 0.9em;
+  line-height: 1;
+}
+#page-content .collapsible-block-folded .collapsible-block-link::before {
+  content: "▸";
+}
+#page-content .collapsible-block-unfolded-link .collapsible-block-link::before {
+  content: "▾";
+}
+@media only screen and (max-width: 600px) {
+  #page-content .forum-start-box .forum-group table {
+    font-size: 0.8em;
+  }
+  #page-content .forum-start-box .forum-group table tr.head td {
+    padding: 0.3em 0.45em;
+  }
 }
