@@ -268,13 +268,9 @@ tt,
 #top-bar .mobile-top-bar > ul > li > ul > li > a {
   display: flex;
   align-items: center;
-  background: rgba(var(--ap-medium-a), 0.75);
+  background: transparent;
   color: rgb(var(--ap-black-m));
   text-decoration: none;
-}
-#top-bar .top-bar > ul > li > ul > li:hover,
-#top-bar .mobile-top-bar > ul > li > ul > li:hover {
-  background: rgb(var(--ap-pale-m));
 }
 #login-status {
   position: absolute;
